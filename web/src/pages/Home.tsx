@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api, errorText } from '../lib/api';
 import { useAuth } from '../lib/auth';
+import CompanyCard from '../components/CompanyCard';
 import HeroSlideshow from '../components/HeroSlideshow';
 import ServiceCard, { type Service } from '../components/ServiceCard';
 
@@ -25,6 +26,8 @@ export default function Home() {
         {!services && !error && <p className="text-steel-400">Chargement…</p>}
         {services?.map((s) => <ServiceCard key={s.id} s={s} />)}
       </section>
+
+      <CompanyCard />
     </div>
   );
 }

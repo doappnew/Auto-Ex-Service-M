@@ -24,7 +24,7 @@ React 18 + Vite + TypeScript + Tailwind (`web/`), Express 4 + zod + pdfkit (`ser
 Voir `.env.example` : `PI_NETWORK=mainnet`, `PI_API_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `JWT_SECRET` (≥ 32 caractères, propre au Mainnet), `QUOTE_FEE_PI` (0,5 par défaut ; 0 = sans frais), `DEPOSIT_PERCENT`, `ADMIN_PI_USERNAMES`, `APP_ORIGIN`, `NODE_VERSION=22`, `NPM_CONFIG_INCLUDE=dev`. `STRICT_HEADERS=1` active helmet (désactivé par défaut).
 
 ## Base de données
-Appliquer dans l'ordre `supabase/migrations/001` à `004` sur le projet Supabase Mainnet (RLS activée sans politique : accès par le serveur uniquement).
+Appliquer dans l’ordre `supabase/migrations/001` à `005` sur le projet Supabase Mainnet (RLS activée sans politique : accès par le serveur uniquement).
 
 ## Paiements
 Flux U2A : prepare → approve → complete. Montants décidés et vérifiés par le serveur, en entiers (1 π = 10 000 000 unités), confirmation idempotente, paiements incomplets repris à la connexion. Scope `username` à la connexion, `payments` juste avant de payer.

@@ -23,7 +23,7 @@ const jwtSecret = (() => {
 
 export const config = {
   port: Number(process.env.PORT ?? 3000),
-  piNetwork: (process.env.PI_NETWORK ?? 'mainnet') as 'testnet' | 'mainnet',
+  piNetwork: (process.env.PI_NETWORK ?? 'mainnet') as string,
   piApiKey: required('PI_API_KEY'),
   supabaseUrl: required('SUPABASE_URL'),
   supabaseServiceKey: required('SUPABASE_SERVICE_KEY'),
@@ -40,4 +40,6 @@ export const config = {
   /** Acompte : pourcentage entier du total du devis. */
   depositPercent: intEnv('DEPOSIT_PERCENT', 30, 1, 99),
   invoiceLinkTtlSeconds: intEnv('INVOICE_LINK_TTL_SECONDS', 120, 10, 3600),
+  /** Décalage horaire des bilans (minutes par rapport à UTC) : 60 = Bénin (UTC+1). */
+  reportUtcOffsetMinutes: intEnv('REPORT_UTC_OFFSET_MINUTES', 60, -720, 840),
 };
